@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공공 R&D 성과 임베디드 IP 전략 파트너</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 1;
+            transform: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="50" fill="rgba(255,255,255,0.1)"/><circle cx="900" cy="400" r="80" fill="rgba(255,255,255,0.1)"/><circle cx="500" cy="500" r="60" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-emojis {
+            font-size: 3em;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* 문제 섹션 */
+        .problem {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .problem-card .emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #764ba2;
+        }
+
+        .problem-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 솔루션 섹션 */
+        .solution {
+            background: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .solution-card .emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .solution-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+        }
+
+        .solution-card p {
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* 서비스 섹션 */
+        .services {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-card .emoji {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #764ba2;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .service-detail-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .service-detail-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-content h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .modal-content .detail-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .modal-content .detail-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-content .detail-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* 작동 방식 섹션 */
+        .how-it-works {
+            background: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #764ba2;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 특장점 섹션 */
+        .features {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .feature-card .emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card:hover h3 {
+            color: white;
+        }
+
+        .feature-card p {
+            line-height: 1.8;
+        }
+
+        /* FAQ 섹션 */
+        .faq {
+            background: white;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .faq-item {
+            background: #f8f9fa;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 25px;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 0 25px 25px 25px;
+        }
+
+        .faq-answer p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* CTA 섹션 */
+        .final-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .final-cta .emoji {
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-tagline {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .footer-contact {
+            margin-bottom: 30px;
+        }
+
+        .footer-contact p {
+            margin: 10px 0;
+            opacity: 0.7;
+        }
+
+        .footer-copyright {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            margin-top: 30px;
+            opacity: 0.5;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1em;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .problem-grid,
+            .solution-grid,
+            .services-grid,
+            .steps,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10% 20px;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-emojis">🔬 📊 💡 🎯 🚀</div>
+                <h1>공공 R&D 성과<br>임베디드 IP 전략 파트너</h1>
+                <p class="hero-subtitle">정부 R&D 과제 수주를 위한 IP-R&D 전략 수립, 경쟁사 특허 분석 대응, 연구원의 직무발명 관리까지</p>
+                <p class="hero-description">밀착 지원하는 '임베디드(내재화된)' 파트너 모델로 연구자가 연구에만 집중할 수 있도록 IP 전략부터 관리까지 원스톱 지원합니다</p>
+                <div class="cta-buttons">
+                    <a href="#services" class="cta-button">서비스 소개 보기</a>
+                    <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="cta-button secondary">무료 상담 신청</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문제 제시 섹션 -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">왜 임베디드 IP 전략 파트너가 필요한가요? 🤔</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="emoji">📋</div>
+                    <h3>IP-R&D 전략보고서 작성 부담</h3>
+                    <p>대형 R&D 과제 수주의 가장 큰 걸림돌입니다. 연구 계획만으로도 바쁜데, 복잡한 IP 전략보고서까지 작성해야 하는 현실이 연구자들을 압박하고 있습니다.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="emoji">⚠️</div>
+                    <h3>저품질 특허 양산 문제</h3>
+                    <p>연구와 특허 행정이 분리되어 있어 핵심 기술이 제대로 보호받지 못하고 있습니다. 형식적인 특허 출원으로 인해 실질적 권리 확보에 실패하는 경우가 빈번합니다.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="emoji">🔍</div>
+                    <h3>경쟁 기술 동향 분석 부재</h3>
+                    <p>연구에만 집중하다 보면 놓치기 쉬운 경쟁사의 특허 동향과 시장 변화. 뒤늦게 발견한 경쟁 기술로 인해 연구 방향을 급하게 수정해야 하는 상황이 발생합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 솔루션 섹션 -->
+    <section class="solution">
+        <div class="container">
+            <h2 class="section-title">임베디드 IP 전략 파트너의 해결책 ✨</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <span class="emoji">📝</span>
+                    <h3>Pre-R&D<br>IP-R&D 전략 기획</h3>
+                    <p>국가 R&D 과제 수주를 위한 맞춤형 IP-R&D 전략보고서를 작성해드립니다. 과제 특성을 분석하고 경쟁력 있는 IP 전략을 수립하여 과제 선정 확률을 높입니다.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="emoji">🔬</span>
+                    <h3>On-R&D<br>찾아가는 직무발명 발굴</h3>
+                    <p>연구 현장으로 직접 찾아가 연구원과 함께 직무발명을 발굴하고 고도화합니다. 실시간 소통으로 핵심 기술을 놓치지 않고 고품질 특허로 전환합니다.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="emoji">📊</span>
+                    <h3>Post-R&D<br>IP 동향 조기 경보 서비스</h3>
+                    <p>경쟁사와 시장의 IP 동향을 정기적으로 모니터링하고 보고합니다. 중요 변화를 조기에 감지하여 선제적 대응이 가능하도록 구독형 서비스를 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 소개 섹션 -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">제공 서비스 🎯</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="openModal('service1')">
+                    <div class="emoji">📋</div>
+                    <h3>IP-R&D 전략보고서 작성</h3>
+                    <p>과제 수주를 위한 전문적인 IP 전략 기획 및 보고서 작성 대행</p>
+                    <button class="service-detail-btn">자세히 보기</button>
+                </div>
+                <div class="service-card" onclick="openModal('service2')">
+                    <div class="emoji">🔍</div>
+                    <h3>특허 선행기술 조사</h3>
+                    <p>연구 주제 관련 국내외 특허 동향 분석 및 회피 설계 제안</p>
+                    <button class="service-detail-btn">자세히 보기</button>
+                </div>
+                <div class="service-card" onclick="openModal('service3')">
+                    <div class="emoji">💡</div>
+                    <h3>직무발명 발굴 및 고도화</h3>
+                    <p>연구 현장 밀착형 발명 발굴 및 특허성 강화 컨설팅</p>
+                    <button class="service-detail-btn">자세히 보기</button>
+                </div>
+                <div class="service-card" onclick="openModal('service4')">
+                    <div class="emoji">📊</div>
+                    <h3>경쟁사 특허 모니터링</h3>
+                    <p>주요 경쟁 기관 및 기업의 특허 출원 동향 정기 리포트</p>
+                    <button class="service-detail-btn">자세히 보기</button>
+                </div>
+                <div class="service-card" onclick="openModal('service5')">
+                    <div class="emoji">⚖️</div>
+                    <h3>특허 분쟁 대응 전략</h3>
+                    <p>경쟁사 특허 무효 자료 발굴 및 회피 기술 개발 지원</p>
+                    <button class="service-detail-btn">자세히 보기</button>
+                </div>
+                <div class="service-card" onclick="openModal('service6')">
+                    <div class="emoji">🎓</div>
+                    <h3>연구원 IP 교육</h3>
+                    <p>연구진 대상 특허 작성 실무 및 IP 전략 교육 프로그램</p>
+                    <button class="service-detail-btn">자세히 보기</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 모달 (서비스 상세) -->
+    <div id="service1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service1')">&times;</span>
+            <h2>📋 IP-R&D 전략보고서 작성</h2>
+            <p>국가 R&D 과제 제안서에 필수적인 IP-R&D 전략보고서를 전문가가 작성해드립니다.</p>
+            <h3>포함 내용</h3>
+            <ul class="detail-list">
+                <li>과제 기술 분야 특허 동향 분석</li>
+                <li>핵심 특허 맵 작성 및 공백 기술 발굴</li>
+                <li>연구 목표 대비 IP 확보 전략 수립</li>
+                <li>예상 특허 포트폴리오 구성안 제시</li>
+                <li>경쟁 기관 대비 차별화 전략</li>
+            </ul>
+            <p><strong>예상 소요 시간:</strong> 2-3주</p>
+            <p><strong>제공 형태:</strong> 과제 제안서 첨부용 보고서 (30-50페이지)</p>
+        </div>
+    </div>
+
+    <div id="service2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service2')">&times;</span>
+            <h2>🔍 특허 선행기술 조사</h2>
+            <p>연구 시작 전 반드시 필요한 선행기술 조사로 연구 방향을 검증하고 특허 분쟁을 예방합니다.</p>
+            <h3>포함 내용</h3>
+            <ul class="detail-list">
+                <li>국내외 주요 특허 DB 검색 (한국, 미국, 유럽, 일본, 중국)</li>
+                <li>유사 기술 특허 분석 및 권리 범위 검토</li>
+                <li>회피 설계 방안 제시</li>
+                <li>특허성 판단 및 개선 방향 제안</li>
+                <li>주요 선행특허 상세 분석 리포트</li>
+            </ul>
+            <p><strong>예상 소요 시간:</strong> 1-2주</p>
+            <p><strong>제공 형태:</strong> 조사 보고서 및 특허 리스트</p>
+        </div>
+    </div>
+
+    <div id="service3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service3')">&times;</span>
+            <h2>💡 직무발명 발굴 및 고도화</h2>
+            <p>연구 현장에 직접 방문하여 연구원과 협업하는 밀착형 발명 발굴 서비스입니다.</p>
+            <h3>포함 내용</h3>
+            <ul class="detail-list">
+                <li>연구실/실험실 현장 방문 미팅</li>
+                <li>연구 결과물 중 특허 가능 항목 발굴</li>
+                <li>발명의 핵심 기술 요소 정리 및 구조화</li>
+                <li>청구항 초안 작성 및 권리 범위 최적화</li>
+                <li>선행기술 회피 전략 수립</li>
+                <li>발명신고서 작성 지원</li>
+            </ul>
+            <p><strong>예상 소요 시간:</strong> 발명당 3-5일</p>
+            <p><strong>제공 형태:</strong> 대면 컨설팅 + 문서화</p>
+        </div>
+    </div>
+
+    <div id="service4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service4')">&times;</span>
+            <h2>📊 경쟁사 특허 모니터링</h2>
+            <p>주요 경쟁 기관 및 기업의 최신 특허 동향을 정기적으로 추적하고 분석합니다.</p>
+            <h3>포함 내용</h3>
+            <ul class="detail-list">
+                <li>월간 경쟁사 특허 출원 동향 리포트</li>
+                <li>핵심 경쟁 특허 상세 분석</li>
+                <li>기술 트렌드 변화 감지</li>
+                <li>우회 또는 대응 기술 개발 제안</li>
+                <li>긴급 특허 이슈 즉시 알림</li>
+            </ul>
+            <p><strong>예상 소요 시간:</strong> 월 1회 정기 리포트</p>
+            <p><strong>제공 형태:</strong> 구독형 서비스 (월간/분기)</p>
+        </div>
+    </div>
+
+    <div id="service5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service5')">&times;</span>
+            <h2>⚖️ 특허 분쟁 대응 전략</h2>
+            <p>경쟁사의 특허 공격에 대비하거나 회피 기술 개발을 위한 전략적 대응을 지원합니다.</p>
+            <h3>포함 내용</h3>
+            <ul class="detail-list">
+                <li>문제 특허의 무효 자료 조사</li>
+                <li>특허 권리 범위 분석 및 해석</li>
+                <li>회피 설계 가능성 검토</li>
+                <li>대체 기술 개발 방향 제시</li>
+                <li>특허 무효심판 자료 준비</li>
+                <li>특허청 및 법무법인 협업 지원</li>
+            </ul>
+            <p><strong>예상 소요 시간:</strong> 2-4주</p>
+            <p><strong>제공 형태:</strong> 프로젝트형 컨설팅</p>
+        </div>
+    </div>
+
+    <div id="service6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service6')">&times;</span>
+            <h2>🎓 연구원 IP 교육</h2>
+            <p>연구진이 스스로 우수한 특허를 창출할 수 있도록 실무 중심의 교육을 제공합니다.</p>
+            <h3>포함 내용</h3>
+            <ul class="detail-list">
+                <li>특허 명세서 작성 실습</li>
+                <li>청구항 작성 전략 교육</li>
+                <li>선행기술 조사 방법론</li>
+                <li>연구 분야별 맞춤형 사례 분석</li>
+                <li>직무발명 신고 프로세스 안내</li>
+                <li>Q&A 및 1:1 코칭</li>
+            </ul>
+            <p><strong>예상 소요 시간:</strong> 4-8시간 (반일/1일 과정)</p>
+            <p><strong>제공 형태:</strong> 대면/온라인 강의 + 실습</p>
+        </div>
+    </div>
+
+    <!-- 작동 방식 섹션 -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">이용 방법 🚀</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1️⃣</div>
+                    <h3>무료 상담 신청</h3>
+                    <p>구글 폼을 통해 간단히 상담을 신청하세요. 연구 분야와 필요한 서비스를 알려주시면 됩니다.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2️⃣</div>
+                    <h3>맞춤형 제안</h3>
+                    <p>연구 특성과 니즈를 분석하여 최적의 서비스 패키지와 일정을 제안해드립니다.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3️⃣</div>
+                    <h3>밀착 협업 시작</h3>
+                    <p>연구 현장에 함께하며 IP 전략 수립부터 관리까지 전 과정을 지원합니다.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4️⃣</div>
+                    <h3>지속적 파트너십</h3>
+                    <p>일회성이 아닌 지속적인 파트너로서 연구 성과를 함께 만들어갑니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 특장점 섹션 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">왜 임베디드 IP 전략 파트너를 선택해야 하나요? ⭐</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="emoji">🎯</div>
+                    <h3>연구자 맞춤형 접근</h3>
+                    <p>대학 및 연구기관의 특성을 깊이 이해하고 있어, 연구 환경에 최적화된 IP 서비스를 제공합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">👨‍🔬</div>
+                    <h3>현장 밀착형 지원</h3>
+                    <p>연구실로 직접 찾아가는 임베디드 방식으로 연구자와 실시간 소통하며 문제를 해결합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">💼</div>
+                    <h3>과제 수주 경험</h3>
+                    <p>다수의 국가 R&D 과제 수주 지원 경험을 바탕으로 검증된 IP-R&D 전략을 제공합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🔄</div>
+                    <h3>전주기 관리</h3>
+                    <p>과제 기획 단계부터 연구 종료 후까지, R&D 전 과정의 IP 이슈를 통합 관리합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">⚡</div>
+                    <h3>신속한 대응</h3>
+                    <p>연구 일정에 맞춰 빠르게 움직이며, 긴급 이슈 발생 시 즉각 대응합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📚</div>
+                    <h3>교육과 컨설팅</h3>
+                    <p>단순 대행이 아닌 연구진의 IP 역량 강화를 함께 추구하는 파트너입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">자주 묻는 질문 ❓</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>임베디드 방식이 기존 특허 서비스와 어떻게 다른가요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>기존 특허 서비스는 대부분 연구자가 완성된 발명을 제출하면 문서화하는 사후 대응 방식입니다. 반면 임베디드 방식은 연구 현장에 직접 참여하여 연구 진행 과정에서 발생하는 발명을 실시간으로 발굴하고 고도화합니다. 마치 연구팀의 IP 전담 인력처럼 함께 일하는 것이 가장 큰 차이점입니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>소규모 연구실도 이용할 수 있나요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>물론입니다. 대형 과제를 준비하는 연구단뿐만 아니라 소규모 연구실도 충분히 이용 가능합니다. 필요한 서비스만 선택하여 이용할 수 있으며, 예산에 맞춰 맞춤형 패키지를 구성해드립니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>IP-R&D 전략보고서 작성 기간은 얼마나 걸리나요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>과제 규모와 복잡도에 따라 다르지만, 일반적으로 2-3주 정도 소요됩니다. 과제 공고 일정에 맞춰 신속하게 진행할 수 있도록 최선을 다하며, 긴급한 경우 별도 협의가 가능합니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>비용은 어떻게 되나요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>서비스 종류와 범위에 따라 비용이 달라집니다. 무료 상담을 통해 연구 현황과 필요 서비스를 파악한 후, 맞춤형 견적을 제공해드립니다. 연구비 예산 범위 내에서 최적의 방안을 함께 찾아드립니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>경쟁사 모니터링은 어떤 방식으로 진행되나요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>연구 분야와 관련된 주요 기관 및 기업의 특허 출원 동향을 정기적으로 모니터링합니다. 월간 또는 분기 단위로 리포트를 제공하며, 중요 이슈 발생 시 즉시 알림을 드립니다. 구독형 서비스로 지속적인 모니터링이 가능합니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>연구 내용의 비밀은 보장되나요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>당연합니다. 업무 시작 전 비밀유지계약(NDA)을 체결하며, 모든 연구 정보는 엄격하게 관리됩니다. 연구자의 신뢰를 최우선으로 생각하며, 관련 법규를 철저히 준수합니다.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>원격 지원도 가능한가요?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>네, 가능합니다. 현장 방문이 어려운 경우 화상 회의, 이메일, 메신저 등을 통해 원격으로도 충분히 협업할 수 있습니다. 다만 직무발명 발굴처럼 밀착 지원이 필요한 경우에는 대면 미팅을 권장드립니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 섹션 -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="emoji">🚀</div>
+            <h2>연구에만 집중하세요,<br>IP 관리는 저희가 책임집니다</h2>
+            <p>지금 바로 무료 상담을 신청하고 성공적인 R&D를 시작하세요</p>
+            <div class="cta-buttons">
+                <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="cta-button">지금 바로 시작하기</a>
+                <a href="mailto:contact@example.com" class="cta-button secondary">이메일로 문의하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">임베디드 IP 전략 파트너</div>
+                <p class="footer-tagline">연구자와 함께 성장하는 IP 파트너</p>
+                <div class="footer-contact">
+                    <p>📧 이메일: contact@example.com</p>
+                    <p>📞 연락처: 010-XXXX-XXXX</p>
+                    <p>📍 위치: 대전광역시</p>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2025 임베디드 IP 전략 파트너. All rights reserved.</p>
+                    <p>지역 정주형 창직 프로젝트</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 맨 위로 버튼 -->
+    <div class="scroll-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 모달 제어
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 모달 외부 클릭 시 닫기
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // FAQ 토글
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const arrow = element.querySelector('span:last-child');
+            
+            answer.classList.toggle('active');
+            arrow.textContent = answer.classList.contains('active') ? '▲' : '▼';
+        }
+
+        // 맨 위로 버튼
+        const scrollToTopBtn = document.querySelector('.scroll-to-top');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // 부드러운 앵커 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 페이지 로드 시 히어로 섹션 즉시 표시
+        window.addEventListener('load', function() {
+            document.querySelector('.hero').style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
